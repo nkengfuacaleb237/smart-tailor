@@ -4,7 +4,8 @@ import 'package:http/http.dart' as http;
 
 class AiService {
   static const _useFashn = true;
-  static const _fashnApiKey = 'fa-Uvo66vEH5k4t-HNajRFd2V4fYtnzXRIPQ01jV';
+  // Passed at build time: --dart-define=FASHN_API_KEY=your_key
+  static const _fashnApiKey = String.fromEnvironment('FASHN_API_KEY');
 
   static Future<Map<String, String>> tryOn({
     required File personPhoto,
