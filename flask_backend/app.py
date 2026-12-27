@@ -1,9 +1,14 @@
+import os
+
 from flask import Flask
 from flask_cors import CORS
 from models.database import db, init_db
 
 app = Flask(__name__)
-app.config["SQLALCHEMY_DATABASE_URI"] = "postgresql://postgres.jgulojsoofrqqrsmbtvq:LandRegistry2024!@aws-1-eu-west-2.pooler.supabase.com:5432/postgres"
+database_url = os.environ.get("DATABASE_URL")
+if not database_url:
+    raise RuntimeError("Set the DATABASE_URL environment variable (see .env.example).")
+app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 CORS(app)
 db.init_app(app)
@@ -47,4 +52,4 @@ def home():
     return {"message": "Smart Tailor API v2"}
 
 if __name__ == "__main__":
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=os.environ.get("FLASK_DEBUG") == "1")
